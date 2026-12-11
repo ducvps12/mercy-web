@@ -48,6 +48,7 @@ import NotFound from "./pages/NotFound.tsx";
 import OrderWarehouse from "./pages/OrderWarehouse.tsx";
 import Policy from "./pages/Policy.tsx";
 import FlashSale from "./pages/FlashSale.tsx";
+import ShopeeLinks from "./pages/ShopeeLinks.tsx";
 import Category from "./pages/Category.tsx";
 import Account from "./pages/Account.tsx";
 import AdminDashboard from "./pages/admin/AdminDashboard.tsx";
@@ -108,6 +109,8 @@ const App = () => (
                 <Route path="/news" element={<News />} />
                 <Route path="/news/:slug" element={<NewsDetail />} />
                 <Route path="/flash-sale" element={<FlashSale />} />
+                <Route path="/shopee-links" element={<ShopeeLinks />} />
+                <Route path="/shopee" element={<ShopeeLinks />} />
                 <Route path="/chinh-sach/:slug" element={<Policy />} />
                 <Route path="/admin" element={<AdminGuard><AdminDashboard /></AdminGuard>} />
                 <Route path="/admin/orders" element={<AdminGuard><AdminOrders /></AdminGuard>} />

@@ -49,7 +49,7 @@ export const defaultBranding: BrandingSettings = {
   logoDark: "",
   logoLightMobile: "",
   logoDarkMobile: "",
-  tagline: "SMART VISION • SMART LIFE",
+  tagline: "TIKTOK SHOP × SHOPEE • AFFILIATE HUB",
   logoHeightDesktop: 80,
   logoHeightMobile: 64,
   logoHeightSidebar: 64,

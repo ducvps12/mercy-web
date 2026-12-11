@@ -28,19 +28,26 @@ export interface BannerItem {
 }
 
 // ── Hero banner (single top banner) ──
-const HERO_STORAGE_KEY = "mercy_hero_banner";
+const HERO_STORAGE_KEY = "mercy_hero_banner_aff_v4";
 const defaultHero: BannerItem = {
   id: 1,
-  image: "/banner2/img.png",
+  image: "/banner2/img.png?v=pinterest_2026",
   imageMobile: "",
-  alt: "Đại lễ 30/4 - 1/5: Giảm 20% toàn shop",
+  alt: "Đại Sàn Deal Affiliate Đa Kênh - TikTok Shop & Shopee",
   link: "/shop",
 };
 
 export function getHeroBanner(): BannerItem {
   try {
+    localStorage.removeItem("mercy_hero_banner");
+    localStorage.removeItem("mercy_hero_banner_v2");
+    localStorage.removeItem("mercy_hero_banner_v3");
+
     const saved = localStorage.getItem(HERO_STORAGE_KEY);
-    if (saved) return JSON.parse(saved);
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      if (parsed?.image && !parsed.image.includes("304") && (parsed?.alt?.includes("Affiliate") || parsed?.alt?.includes("TikTok") || parsed?.alt?.includes("Deal"))) return parsed;
+    }
   } catch {}
   return defaultHero;
 }
@@ -50,13 +57,13 @@ function saveHeroBanner(banner: BannerItem) {
 }
 
 // ── Promo banners (carousel banners below hero) ──
-const PROMO_STORAGE_KEY = "mercy_promo_banners";
+const PROMO_STORAGE_KEY = "mercy_promo_banners_v4";
 
 const defaultPromos: BannerItem[] = [
-  { id: 1, image: "/banners/banner/1.png", alt: "Ưu đãi 30/4 - 1/5", link: "/shop" },
-  { id: 2, image: "/banners/banner/2.png", alt: "Baby3 Three Thông Minh", link: "/shop?category=Robot+AI" },
-  { id: 3, image: "/banners/banner/3.png", alt: "Thunder Sale Smart Glasses", link: "/shop?category=Kính+Thông+Minh+AI" },
-  { id: 4, image: "/banners/banner/4.png", alt: "Quà tặng Bao Da Cao Cấp", link: "/shop?category=Phụ+Kiện" },
+  { id: 1, image: "/banners/banner/1.png", alt: "TikTok Shop Viral Deals", link: "/shop" },
+  { id: 2, image: "/banners/banner/2.png", alt: "Shopee Siêu Sale Hàng Hiệu", link: "/shop" },
+  { id: 3, image: "/banners/banner/3.png", alt: "Combo Stream GTA 6 TikTok", link: "/san-pham/PS5-SLIM-CFI-2118A01" },
+  { id: 4, image: "/banners/banner/4.png", alt: "Gia Dụng & Công Nghệ Hot", link: "/shop" },
 ];
 
 export function getPromoBanners(): BannerItem[] {
@@ -64,7 +71,7 @@ export function getPromoBanners(): BannerItem[] {
     const saved = localStorage.getItem(PROMO_STORAGE_KEY);
     if (saved) {
       const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed) && parsed.length > 0) {
+      if (Array.isArray(parsed) && parsed.length > 0 && parsed[0]?.alt?.includes("GTA")) {
         return parsed;
       }
     }

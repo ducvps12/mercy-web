@@ -11,6 +11,7 @@ export default defineConfig(({ mode }) => ({
     allowedHosts: [
       "localhost",
       "127.0.0.1",
+      "163.61.111.226",
       "kinhthongminhmercy.vn",
       "www.kinhthongminhmercy.vn",
     ],

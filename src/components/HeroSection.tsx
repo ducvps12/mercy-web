@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { ChevronLeft, ChevronRight, Glasses, Camera, Languages, Bot, Headphones } from "lucide-react";
+import { ChevronLeft, ChevronRight, Glasses, Camera, Languages, Bot, Headphones, Gamepad2, Disc, Video, ShoppingBag } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { getHeroBanner } from "@/pages/admin/AdminBanners";
 import { getBanners } from "@/components/BannerSlider";
@@ -25,47 +25,52 @@ export interface CategoryItem {
   link: string;
 }
 
-const CATEGORY_STORAGE_KEY = "mercy_featured_categories";
+const CATEGORY_STORAGE_KEY = "mercy_featured_categories_aff_v4";
 
 export const defaultCategories: CategoryItem[] = [
   {
-    name: "Kính Bluetooth", desc: "Nghe nhạc, gọi điện, trợ lý AI", iconName: "Headphones",
-    gradient: "from-red-500 via-rose-500 to-pink-500", lightBg: "from-red-50 via-rose-50 to-pink-50",
-    borderHover: "hover:border-red-300", image: "/products/MCK5.0D.png", count: 6,
-    link: "/danh-muc/kinh-thong-minh-ai",
+    name: "PS5 Slim & GTA 6", desc: "Máy Chơi Game & Đĩa Bản Quyền", iconName: "Gamepad2",
+    gradient: "from-blue-600 via-indigo-600 to-sky-600", lightBg: "from-blue-50 via-indigo-50 to-sky-50",
+    borderHover: "hover:border-blue-300", image: "/products/cat_ps5.png", count: 38,
+    link: "/danh-muc/ps5-gaming",
   },
   {
-    name: "Kính Camera", desc: "Quay 2K POV, chụp 32MP", iconName: "Camera",
-    gradient: "from-blue-500 via-indigo-500 to-violet-500", lightBg: "from-blue-50 via-indigo-50 to-violet-50",
-    borderHover: "hover:border-blue-300", image: "/products/POV5.0D.png", count: 6,
-    link: "/danh-muc/kinh-camera",
+    name: "TikTok Hot Trending", desc: "Top 300+ sản phẩm viral triệu view", iconName: "Video",
+    gradient: "from-pink-500 via-rose-500 to-red-500", lightBg: "from-pink-50 via-rose-50 to-red-50",
+    borderHover: "hover:border-pink-300", image: "/products/cat_tiktok.png", count: 300,
+    link: "/shop",
   },
   {
-    name: "Kính Dịch Thuật", desc: "Realtime 40+ ngôn ngữ", iconName: "Languages",
-    gradient: "from-emerald-500 via-teal-500 to-cyan-500", lightBg: "from-emerald-50 via-teal-50 to-cyan-50",
-    borderHover: "hover:border-emerald-300", image: "/products/KDT5.0D.png", count: 6,
-    link: "/danh-muc/kinh-dich-thuat",
-  },
-  {
-    name: "Robot AI", desc: "Gia sư AI, mắt LED biểu cảm", iconName: "Bot",
-    gradient: "from-purple-500 via-violet-500 to-fuchsia-500", lightBg: "from-purple-50 via-violet-50 to-fuchsia-50",
-    borderHover: "hover:border-purple-300", image: "/products/RBnu-capy.png", count: 4,
-    link: "/danh-muc/robot-ai",
-  },
-  {
-    name: "Phụ Kiện", desc: "Bao da cao cấp, quà tặng", iconName: "Glasses",
+    name: "Shopee Siêu Sale", desc: "Giảm tới 50% & Freeship Extra 0đ", iconName: "ShoppingBag",
     gradient: "from-amber-500 via-orange-500 to-red-500", lightBg: "from-amber-50 via-orange-50 to-red-50",
-    borderHover: "hover:border-amber-300", image: "/products/BD1.png", count: 2,
-    link: "/danh-muc/phu-kien",
+    borderHover: "hover:border-amber-300", image: "/products/cat_shopee.png", count: 300,
+    link: "/shop",
+  },
+  {
+    name: "Gia Dụng & Đời Sống", desc: "Khăn Top Gia & đồ tiện ích", iconName: "Bot",
+    gradient: "from-emerald-500 via-teal-500 to-cyan-500", lightBg: "from-emerald-50 via-teal-50 to-cyan-50",
+    borderHover: "hover:border-emerald-300", image: "/products/cat_lifestyle.png", count: 120,
+    link: "/danh-muc/gia-dung-tien-ich",
+  },
+  {
+    name: "Công Nghệ & Audio", desc: "Chuột không dây, mic & đèn decor", iconName: "Headphones",
+    gradient: "from-violet-500 via-purple-500 to-fuchsia-500", lightBg: "from-violet-50 via-purple-50 to-fuchsia-50",
+    borderHover: "hover:border-purple-300", image: "/products/cat_stream.png", count: 85,
+    link: "/danh-muc/cong-nghe-phu-kien",
   },
 ];
 
 export function getFeaturedCategories(): CategoryItem[] {
   try {
+    // Purge old cached categories
+    localStorage.removeItem("mercy_featured_categories");
+    localStorage.removeItem("mercy_featured_categories_v2");
+    localStorage.removeItem("mercy_featured_categories_v3");
+
     const saved = localStorage.getItem(CATEGORY_STORAGE_KEY);
     if (saved) {
       const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      if (Array.isArray(parsed) && parsed.length >= 4 && parsed.some(c => c.name?.includes("TikTok"))) return parsed;
     }
   } catch {}
   return defaultCategories;
@@ -75,8 +80,8 @@ export function saveFeaturedCategories(cats: CategoryItem[]) {
   localStorage.setItem(CATEGORY_STORAGE_KEY, JSON.stringify(cats));
 }
 
-const iconMap: Record<string, any> = { Headphones, Camera, Languages, Bot, Glasses };
-function getIcon(name: string) { return iconMap[name] || Glasses; }
+const iconMap: Record<string, any> = { Headphones, Camera, Languages, Bot, Glasses, Gamepad2, Disc, Video, ShoppingBag };
+function getIcon(name: string) { return iconMap[name] || Gamepad2; }
 
 const HeroSection = () => {
   const navigate = useNavigate();
@@ -102,9 +107,9 @@ const HeroSection = () => {
         <div className="md:container pt-1 md:pt-2">
           <a href={hero.link} className="block cursor-pointer">
             <picture>
-              {hero.imageMobile && <source media="(max-width: 767px)" srcSet={hero.imageMobile} />}
+              {hero.imageMobile && <source media="(max-width: 767px)" srcSet={`${hero.imageMobile}?v=clean_ai_v6`} />}
               <img
-                src={hero.image}
+                src={hero.image ? (hero.image.includes('?') ? hero.image.replace(/\?v=[^&]+/, '?v=clean_ai_v6') : `${hero.image}?v=clean_ai_v6`) : "/banner2/img.png?v=clean_ai_v6"}
                 alt={hero.alt || "Mercy Promotion"}
                 className="w-full h-auto object-contain drop-shadow-sm md:rounded-xl"
                 loading="eager"
@@ -142,9 +147,9 @@ const HeroSection = () => {
                   >
                     <div className="w-full rounded-xl overflow-hidden">
                       <picture>
-                        {banner.imageMobile && <source media="(max-width: 767px)" srcSet={banner.imageMobile} />}
+                        {banner.imageMobile && <source media="(max-width: 767px)" srcSet={`${banner.imageMobile}?v=clean_ai_v6`} />}
                         <img
-                          src={banner.image}
+                          src={banner.image ? (banner.image.includes('?') ? banner.image.replace(/\?v=[^&]+/, '?v=clean_ai_v6') : `${banner.image}?v=clean_ai_v6`) : "/banners/banner/1.png"}
                           alt={banner.alt}
                           className="w-full h-auto object-contain group-hover/banner:scale-[1.02] transition-transform duration-500"
                           loading="lazy"

@@ -1,59 +1,31 @@
 export const categories = [
-  { name: "Kính Thông Minh AI", hasSubmenu: true, href: "/danh-muc/kinh-thong-minh-ai" },
-  { name: "Kính Dịch Thuật", hasSubmenu: true, href: "/danh-muc/kinh-dich-thuat" },
-  { name: "Kính Có Camera", hasSubmenu: true, href: "/danh-muc/kinh-camera" },
-  { name: "Robot AI", hasSubmenu: false, href: "/danh-muc/robot-ai" },
-  { name: "Phụ Kiện", hasSubmenu: false, href: "/danh-muc/phu-kien" },
+  { name: "Máy Chơi Game PS5", hasSubmenu: true, href: "/danh-muc/may-ps5" },
+  { name: "Game GTA 6 & Đĩa Game", hasSubmenu: true, href: "/danh-muc/game-gta-6" },
+  { name: "Phụ Kiện Stream & Gaming", hasSubmenu: true, href: "/danh-muc/phu-kien-stream" },
   { name: "Flash Sale", hasSubmenu: false, href: "/flash-sale" },
 ];
 
 export const productDropdown = [
   {
-    title: "Kính Thông Minh AI",
+    title: "Máy Chơi Game PS5",
     items: [
-      { name: "MCK 6.0", href: "/shop?category=Kính Thông Minh AI&search=MCK6.0" },
-      { name: "MCK 5.0 Đôi", href: "/shop?category=Kính Thông Minh AI&search=MCK5.0Đôi" },
-      { name: "MCK 5.0 Trắng", href: "/shop?category=Kính Thông Minh AI&search=MCK5.0T" },
-      { name: "MCK 5.0 Đen", href: "/shop?category=Kính Thông Minh AI&search=MCK5.0D" },
-      { name: "MCK 5.1 Đôi", href: "/shop?category=Kính Thông Minh AI&search=MCK5.1Đôi" },
-      { name: "MCK 5.1 Trắng", href: "/shop?category=Kính Thông Minh AI&search=MCK5.1T" },
-      { name: "MCK 5.1 Đen", href: "/shop?category=Kính Thông Minh AI&search=MCK5.1D" },
+      { name: "PS5 Slim (CFI-2118A01)", href: "/san-pham/PS5-SLIM-CFI-2118A01" },
+      { name: "PS5 Slim Ổ Đĩa", href: "/san-pham/PS5-SLIM-CFI-2118A01" },
+      { name: "PS5 Standard 2 Tay Cầm", href: "/san-pham/PS5-SLIM-CFI-2118A01" },
     ],
   },
   {
-    title: "Kính Dịch Thuật",
+    title: "Game GTA 6 & Đĩa Game",
     items: [
-      { name: "KDT 5.0 Đôi", href: "/shop?category=Kính Dịch Thuật&search=KDT5.0Đôi" },
-      { name: "KDT 5.0 Trắng", href: "/shop?category=Kính Dịch Thuật&search=KDT5.0T" },
-      { name: "KDT 5.0 Đen", href: "/shop?category=Kính Dịch Thuật&search=KDT5.0D" },
-      { name: "KDT 5.1 Đôi", href: "/shop?category=Kính Dịch Thuật&search=KDT5.1Đôi" },
-      { name: "KDT 5.1 Trắng", href: "/shop?category=Kính Dịch Thuật&search=KDT5.1T" },
-      { name: "KDT 5.1 Đen", href: "/shop?category=Kính Dịch Thuật&search=KDT5.1D" },
+      { name: "GTA 6 PS5 Standard Edition", href: "/san-pham/GTA6-PS5-PREORDER" },
+      { name: "GTA 6 Collector's Edition", href: "/san-pham/GTA6-PS5-PREORDER" },
     ],
   },
   {
-    title: "Kính Có Camera",
+    title: "Phụ Kiện Stream & Gaming",
     items: [
-      { name: "POV 5.0 Đôi", href: "/shop?category=Kính Có Camera&search=POV5.0Đôi" },
-      { name: "POV 5.0 Trắng", href: "/shop?category=Kính Có Camera&search=POV5.0T" },
-      { name: "POV 5.0 Đen", href: "/shop?category=Kính Có Camera&search=POV5.0D" },
-      { name: "POV 5.1 Đôi", href: "/shop?category=Kính Có Camera&search=POV5.1Đôi" },
-      { name: "POV 5.1 Trắng", href: "/shop?category=Kính Có Camera&search=POV5.1T" },
-      { name: "POV 5.1 Đen", href: "/shop?category=Kính Có Camera&search=POV5.1D" },
-    ],
-  },
-  {
-    title: "Robot AI",
-    items: [
-      { name: "Robot Nữ Capy", href: "/shop?category=Robot AI&search=RBnu-capy" },
-      { name: "Robot Nữ Gấu Trúc", href: "/shop?category=Robot AI&search=RBnu-gautruc" },
-      { name: "Robot Nữ Thỏ", href: "/shop?category=Robot AI&search=RBnu-Tho" },
-    ],
-  },
-  {
-    title: "Phụ Kiện",
-    items: [
-      { name: "Bao Da Kính", href: "/shop?category=Phụ Kiện&search=BD1" },
+      { name: "Capture Card UGREEN 25773 4K", href: "/san-pham/CAPTURE-UGREEN-25773" },
+      { name: "Tay Cầm DualSense PS5", href: "/san-pham/PS5-SLIM-CFI-2118A01" },
     ],
   },
 ];

@@ -10,19 +10,21 @@ export interface BannerItem {
 }
 
 const defaultBanners: BannerItem[] = [
-  { id: 1, image: "/banners/banner/1.png", alt: "Banner 1", link: "/shop" },
-  { id: 2, image: "/banners/banner/2.png", alt: "Banner 2", link: "/shop?category=Robot+AI" },
-  { id: 3, image: "/banners/banner/3.png", alt: "Banner 3", link: "/shop?category=Kính+Thông+Minh+AI" },
-  { id: 4, image: "/banners/banner/4.png", alt: "Banner 4", link: "/shop?category=Phụ+Kiện" },
+  { id: 1, image: "/banners/banner/1.png", alt: "TikTok Shop Viral Deals 2026", link: "/shop" },
+  { id: 2, image: "/banners/banner/2.png", alt: "Shopee Siêu Sale Hàng Hiệu", link: "/shop" },
+  { id: 3, image: "/banners/banner/3.png", alt: "Combo Stream GTA 6 TikTok & PS5", link: "/san-pham/PS5-SLIM-CFI-2118A01" },
+  { id: 4, image: "/banners/banner/4.png", alt: "Gia Dụng & Công Nghệ Đời Sống", link: "/shop" },
 ];
 
 export function getBanners(): BannerItem[] {
   // Read from localStorage (synced with Admin panel)
   try {
-    const saved = localStorage.getItem("mercy_promo_banners");
+    localStorage.removeItem("mercy_banners");
+    localStorage.removeItem("mercy_promo_banners");
+    const saved = localStorage.getItem("mercy_promo_banners_v4");
     if (saved) {
       const parsed = JSON.parse(saved);
-      if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+      if (Array.isArray(parsed) && parsed.length > 0 && (parsed[0]?.alt?.includes("TikTok") || parsed[0]?.alt?.includes("Shopee") || parsed[0]?.alt?.includes("GTA"))) return parsed;
     }
   } catch {}
   return defaultBanners;

@@ -17,6 +17,7 @@ import bannerRoutes from './routes/banners';
 import mediaRoutes from './routes/media';
 import { publicRouter as flashSalePublicRouter, adminRouter as flashSaleAdminRouter } from './routes/flashSale';
 import tiktokRoutes from './routes/tiktok';
+import riohubRoutes from './routes/riohub.routes';
 import { startAcbCronJob } from './cron/acbJob';
 import { FRONTEND_URL, SERVER_PORT } from './config';
 
@@ -72,6 +73,7 @@ app.use('/api/media', mediaRoutes);
 app.use('/api/flash-sale', flashSalePublicRouter);
 app.use('/api/admin/flash-sale', flashSaleAdminRouter);
 app.use('/api/tiktok', tiktokRoutes);
+app.use('/api/riohub', riohubRoutes);
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok' });

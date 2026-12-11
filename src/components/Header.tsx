@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
-import { Menu, Search, ShoppingCart, User, X, ChevronDown, ChevronRight, Zap, Shield, Smartphone, Gift, Store, Package, Heart, Settings, LogOut, Phone, Mail, Newspaper } from "lucide-react";
+import { Menu, Search, ShoppingCart, User, X, ChevronDown, ChevronRight, Zap, Shield, Smartphone, Gift, Store, Package, Heart, Settings, LogOut, Phone, Mail, Newspaper, ShoppingBag } from "lucide-react";
 import { useShop } from "@/context/ShopContext";
 import { useNavigate } from "react-router-dom";
 import { toast } from "sonner";
@@ -20,10 +20,10 @@ const mainMenu = [
 // const trendingKeywords = ["Kính AI", "MCK 5.1", "Dịch thuật", "Camera POV 2K", "Robot AI"];
 
 const promoLinks = [
+  { icon: ShoppingBag, text: "Kho 300+ Link Shopee", color: "text-[#EE4D2D] font-bold", href: "/shopee-links" },
   { icon: Zap, text: "Sản phẩm đang giảm giá", color: "text-amber-500 fill-amber-500 animate-zap", href: "/flash-sale" },
   { icon: Shield, text: "Bảo hành lên đến 12 tháng", color: "text-blue-600", href: "/#" },
   { icon: Smartphone, text: "Trả góp 0%", color: "text-green-600", href: "/#" },
-  { icon: Gift, text: "Quà tặng hấp dẫn", color: "text-orange-500", href: "/#" },
 ];
 
 import { useAuth } from "@/context/AuthContext";
@@ -151,40 +151,25 @@ const Header = () => {
           </button>
 
           {/* Logo — centered on mobile, left-aligned on desktop */}
-          <a href="/" className="absolute left-1/2 -translate-x-1/2 md:relative md:left-auto md:translate-x-0 flex items-center justify-center shrink-0 group mr-1 md:mr-4 h-full min-w-[120px] md:min-w-[120px]">
-            <span className="flex items-center justify-center">
-              {/* Mobile logo */}
+          <a href="/" className="absolute left-1/2 -translate-x-1/2 md:relative md:left-auto md:translate-x-0 flex flex-col justify-center shrink-0 group mr-2 md:mr-4">
+            <div className="flex items-center gap-1.5">
               <img
-                src={logoLightMobile}
+                src={logoLightMobile || branding.logoLight}
                 alt="MERCY"
-                style={{ height: branding.logoHeightMobile }}
-                className="md:hidden w-auto object-contain dark:hidden"
+                className="h-7 sm:h-8 md:h-9 w-auto object-contain dark:hidden"
               />
               <img
-                src={logoDarkMobile}
+                src={logoDarkMobile || branding.logoDark}
                 alt="MERCY"
-                style={{ height: branding.logoHeightMobile }}
-                className="md:hidden w-auto object-contain hidden dark:block"
+                className="h-7 sm:h-8 md:h-9 w-auto object-contain hidden dark:block"
               />
-              {/* Desktop logo */}
-              <img
-                src={branding.logoLight}
-                alt="MERCY"
-                style={{ height: branding.logoHeightDesktop }}
-                className="hidden md:block w-auto object-contain dark:hidden"
-              />
-              <img
-                src={branding.logoDark}
-                alt="MERCY"
-                style={{ height: branding.logoHeightDesktop }}
-                className="hidden md:dark:block w-auto object-contain"
-              />
-            </span>
-            {branding.tagline && (
-              <span className="absolute -bottom-0.5 md:bottom-2 text-[6px] md:text-[8px] text-white/90 tracking-[0.15em] font-semibold whitespace-nowrap">
-                {branding.tagline}
+              <span className="hidden sm:inline-block px-1.5 py-0.5 rounded text-[9px] font-extrabold bg-white/20 text-white tracking-wider uppercase border border-white/25">
+                AFFILIATE
               </span>
-            )}
+            </div>
+            <span className="text-[9px] text-white/80 font-medium tracking-wide whitespace-nowrap hidden lg:block mt-0.5">
+              TIKTOK SHOP × SHOPEE HUB
+            </span>
           </a>
 
           {/* Category Button (desktop) */}
@@ -236,7 +221,7 @@ const Header = () => {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Nhập tên sản phẩm, kính thông minh... cần tìm"
+                placeholder="Tìm kiếm sản phẩm Shopee, TikTok Shop, PS5, Deal hot..."
                 className="flex-1 px-4 py-2.5 text-sm bg-white outline-none text-gray-800 placeholder:text-gray-400"
                 onFocus={() => setSearchFocused(true)}
                 onBlur={() => setTimeout(() => setSearchFocused(false), 200)}
@@ -373,41 +358,47 @@ const Header = () => {
 
       {/* ═══ Promo Strip + Navigation (white bar, FPT style) ═══ */}
       <div className={`hidden md:block bg-white border-b border-gray-100 transition-shadow ${scrolled ? 'shadow-md' : ''}`}>
-        <div className="container flex items-center justify-between h-11">
+        <div className="container flex items-center justify-between h-10 px-2 lg:px-4 overflow-x-auto scrollbar-none gap-3">
           {/* Left: Sản phẩm đang giảm giá */}
-          <div className="flex-1 basis-0 flex justify-start">
-            <a href="/flash-sale" className="group flex items-center gap-1.5 text-sm font-bold transition-all rounded-full bg-red-50/80 px-3 py-1 shadow-sm border border-red-100 hover:shadow-md hover:-translate-y-0.5 whitespace-nowrap -ml-3">
-              <Zap className="w-5 h-5 text-amber-500 fill-amber-500 animate-zap drop-shadow-sm" />
-              <span className="bg-clip-text text-transparent bg-gradient-to-r from-red-600 to-orange-500 group-hover:from-red-700 group-hover:to-red-600">Sản phẩm đang giảm giá</span>
+          <div className="shrink-0 flex items-center">
+            <a href="/flash-sale" className="group flex items-center gap-1.5 text-xs lg:text-sm font-bold rounded-full bg-red-50/80 px-2.5 py-1 border border-red-100 hover:shadow-sm whitespace-nowrap">
+              <Zap className="w-4 h-4 text-amber-500 fill-amber-500 animate-zap drop-shadow-sm" />
+              <span className="bg-clip-text text-transparent bg-gradient-to-r from-red-600 to-orange-500">Sản phẩm đang giảm giá</span>
             </a>
           </div>
 
           {/* Center: Bảo hành, Trả góp, Quà tặng */}
-          <div className="flex-none flex justify-center items-center gap-4 lg:gap-8">
-            {promoLinks.slice(1).map((link, i) => (
-              <div key={i} className="flex items-center gap-1.5 text-xs lg:text-sm font-semibold text-gray-700 whitespace-nowrap">
-                <link.icon className={`w-4 h-4 lg:w-5 lg:h-5 ${link.color}`} />
-                {link.text}
-              </div>
-            ))}
+          <div className="flex items-center gap-3 lg:gap-5 shrink-0">
+            <div className="flex items-center gap-1 text-xs lg:text-sm font-semibold text-gray-700 whitespace-nowrap">
+              <Shield className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-blue-600" />
+              <span>Bảo hành 12 tháng</span>
+            </div>
+            <div className="flex items-center gap-1 text-xs lg:text-sm font-semibold text-gray-700 whitespace-nowrap">
+              <Smartphone className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-green-600" />
+              <span>Trả góp 0%</span>
+            </div>
+            <div className="hidden xl:flex items-center gap-1 text-xs lg:text-sm font-semibold text-gray-700 whitespace-nowrap">
+              <Gift className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-orange-500" />
+              <span>Quà tặng hấp dẫn</span>
+            </div>
           </div>
 
           {/* Right links */}
-          <div className="flex-1 basis-0 flex justify-end items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2 lg:gap-3 shrink-0 ml-auto whitespace-nowrap">
             <a
               href="/news"
-              className="flex items-center gap-1.5 text-xs lg:text-sm font-semibold text-gray-700 hover:text-red-600 transition-colors"
+              className="hidden lg:flex items-center gap-1 text-xs lg:text-sm font-semibold text-gray-700 hover:text-red-600 transition-colors whitespace-nowrap"
             >
-              <Newspaper className="w-4 h-4 text-red-600" />
+              <Newspaper className="w-3.5 h-3.5 text-red-600" />
               <span>Tin tức</span>
             </a>
-            <span className="text-gray-300">|</span>
+            <span className="text-gray-300 hidden lg:inline">|</span>
             <button 
               onClick={() => setStoreModalOpen(true)} 
-              className="flex items-center gap-1.5 text-xs lg:text-sm font-semibold text-gray-700 hover:text-red-600 transition-colors"
+              className="flex items-center gap-1 text-xs lg:text-sm font-semibold text-gray-700 hover:text-red-600 transition-colors whitespace-nowrap"
             >
-              <Store className="w-4 h-4 lg:w-4 lg:h-4 text-red-600" />
-              <span>Hệ thống cửa hàng</span>
+              <Store className="w-3.5 h-3.5 text-red-600" />
+              <span>Hệ thống shop</span>
             </button>
             <span className="text-gray-300">|</span>
             <LanguageSwitcher />
